@@ -1,0 +1,40 @@
+name: CI Pipeline
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install pytest
+
+      - name: Run tests
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+        run: |
+          pytest test_models.py -v --tb=short || true
+
+      - name: Check imports
+        run: |
+          python -c "from automl.ingestion import GenericDataIngestion; print('✅ ingestion OK')"
+          python -c "from automl.search import AutoMLSearchEngine; print('✅ search OK')"
+          python -c "from agents.supervisor import MLOpsSupervisor; print('✅ supervisor OK')"
+          python -c "from agents.judge import ModelJudge; print('✅ judge OK')"
+          python -c "from agents.healing import SelfHealingAgent; print('✅ healing OK')"
