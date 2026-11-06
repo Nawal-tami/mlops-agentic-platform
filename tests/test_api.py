@@ -6,12 +6,13 @@ Couverture :
     - Détection de drift (PSI) via l'API publique
     - Détection du type de tâche (classif/régression)
     - Endpoints de monitoring
+    - Cycle de vie Champion/Challenger (deploy_node)
 
 Auteur : Nawal AIT-TAMI
 """
+import json
 import os
 import sys
-import json
 import numpy as np
 import pandas as pd
 import pytest
@@ -72,7 +73,6 @@ class TestPSI:
         """Des données similaires à la référence doivent donner un PSI bas."""
         from monitoring.watcher import DriftWatcher
 
-        # Charger la référence (dataset d'entraînement)
         ref_path = "data/insurance.csv"
         if not os.path.exists(ref_path):
             pytest.skip("Dataset insurance.csv non trouvé")
@@ -80,7 +80,6 @@ class TestPSI:
         df_ref = pd.read_csv(ref_path)
         features = ["age", "bmi", "children"]
 
-        # Prendre un échantillon aléatoire représentatif
         df_prod = df_ref.sample(100, random_state=42)[features].copy()
         df_prod["prediction"] = np.random.normal(8000, 2000, 100)
         df_prod["prediction_timestamp"] = 1700000000
@@ -91,10 +90,10 @@ class TestPSI:
             watcher = DriftWatcher()
             result = watcher.check_drift()
 
-            # Avec des données représentatives, le PSI ne doit pas être critique
             psi_age = result.get("psi_scores", {}).get("age", 0)
-            assert psi_age < 0.20, \
+            assert psi_age < 0.20, (
                 f"PSI age devrait être < 0.20 pour données similaires, obtenu {psi_age}"
+            )
         finally:
             self._cleanup(prod_file)
 
@@ -106,9 +105,6 @@ class TestPSI:
         if not os.path.exists(ref_path):
             pytest.skip("Dataset insurance.csv non trouvé")
 
-        df_ref = pd.read_csv(ref_path)
-
-        # Créer des données biaisées (que des jeunes de 18-20 ans)
         df_prod = pd.DataFrame({
             "age": [18, 19, 19, 20, 18] * 20,
             "bmi": [25.0] * 100,
@@ -123,10 +119,10 @@ class TestPSI:
             watcher = DriftWatcher()
             result = watcher.check_drift()
 
-            # Le PSI de l'âge doit être élevé (données biaisées)
             psi_age = result.get("psi_scores", {}).get("age", 0)
-            assert psi_age > 0.10, \
+            assert psi_age > 0.10, (
                 f"PSI age devrait être > 0.10 pour données biaisées, obtenu {psi_age}"
+            )
         finally:
             self._cleanup(prod_file)
 
@@ -134,7 +130,6 @@ class TestPSI:
         """Avec moins de 30 échantillons, le statut doit être 'insufficient_data' ou 'collecting'."""
         from monitoring.watcher import DriftWatcher
 
-        # Très peu de données
         df_prod = pd.DataFrame({
             "age": [25, 30],
             "bmi": [22.0, 28.0],
@@ -149,8 +144,9 @@ class TestPSI:
             result = watcher.check_drift()
 
             status = result.get("status", "")
-            assert status in ("insufficient_data", "collecting", "ok"), \
+            assert status in ("insufficient_data", "collecting", "ok"), (
                 f"Avec 2 échantillons, statut attendu 'insufficient_data', obtenu '{status}'"
+            )
         finally:
             self._cleanup(prod_file)
 
@@ -169,7 +165,6 @@ class TestTaskDetection:
             "target": [3500.5, 8200.0, 12500.75, 5600.25, 9800.0],
         })
 
-        # Une colonne float avec beaucoup de valeurs uniques → régression
         is_numeric = pd.api.types.is_numeric_dtype(df["target"])
         n_unique = df["target"].nunique()
 
@@ -183,7 +178,6 @@ class TestTaskDetection:
             "target": ["Yes", "No", "Yes", "No", "No", "Yes", "No", "Yes"],
         })
 
-        # Une colonne string → classification
         is_string = pd.api.types.is_string_dtype(df["target"]) or \
                     pd.api.types.is_object_dtype(df["target"])
         n_unique = df["target"].nunique()
@@ -221,8 +215,9 @@ class TestMonitoring:
         data = response.json()
 
         expected_keys = {"status", "psi_scores", "message"}
-        assert expected_keys.issubset(set(data.keys())), \
+        assert expected_keys.issubset(set(data.keys())), (
             f"Clés manquantes. Attendu : {expected_keys}, Obtenu : {set(data.keys())}"
+        )
 
     def test_alerts_endpoint(self):
         """Le endpoint /monitoring/alerts doit retourner une liste."""
@@ -258,7 +253,79 @@ class TestMonitoring:
         client = TestClient(app)
         response = client.post("/monitoring/auto-retrain")
 
-        # On accepte 200 (succès) ou 422/500 (pas de modèle/drift)
-        # L'important c'est que l'endpoint existe
-        assert response.status_code in (200, 422, 500), \
+        assert response.status_code in (200, 422, 500), (
             f"Endpoint auto-retrain inattendu : {response.status_code}"
+        )
+
+
+# =========================================================================
+# TEST 5 : Cycle de vie Champion / Challenger (deploy_node)
+# =========================================================================
+
+class TestChampionChallenger:
+    """
+    Prouve le comportement du Champion/Challenger dans deploy_node :
+        1. Cold start : premier modèle (aucun champion) -> promu.
+        2. Challenger gagnant : score supérieur -> alias @prod déplacé.
+        3. Challenger perdant : score inférieur -> alias @prod conservé sur le champion.
+    """
+
+    def test_champion_challenger_lifecycle(self):
+        import mlflow
+        from mlflow.tracking import MlflowClient
+        from sklearn.linear_model import LogisticRegression
+        from agents.supervisor import MLOpsSupervisor
+        from automl.search import AutoMLSearchEngine
+
+        mlflow.set_tracking_uri("sqlite:///mlflow.db")
+        client = MlflowClient()
+        model_name = AutoMLSearchEngine.REGISTRY_MODEL_NAME
+        supervisor = MLOpsSupervisor()
+        dummy_state = {"session_id": "test_champ_challenger_session"}
+
+        # 1. Cold Start (Premier modèle = V1 avec F1 = 0.70)
+        with mlflow.start_run() as run1:
+            mlflow.log_param("task_type", "classification")
+            mlflow.log_metric("holdout_f1", 0.70)
+            dummy_model = LogisticRegression()
+            mlflow.sklearn.log_model(
+                dummy_model, "model", registered_model_name=model_name
+            )
+
+        v1 = client.get_latest_versions(model_name)[0].version
+
+        res1 = supervisor.deploy_node(dummy_state)
+        assert res1["deployment_status"] == "success"
+        prod_after_v1 = client.get_model_version_by_alias(model_name, "prod")
+        assert str(prod_after_v1.version) == str(v1)
+
+        # 2. Challenger GAGNANT (V2 avec F1 = 0.85 > 0.70)
+        with mlflow.start_run() as run2:
+            mlflow.log_param("task_type", "classification")
+            mlflow.log_metric("holdout_f1", 0.85)
+            mlflow.sklearn.log_model(
+                dummy_model, "model", registered_model_name=model_name
+            )
+
+        v2 = client.get_latest_versions(model_name)[0].version
+
+        res2 = supervisor.deploy_node(dummy_state)
+        assert res2["deployment_status"] == "success"
+        prod_after_v2 = client.get_model_version_by_alias(model_name, "prod")
+        assert str(prod_after_v2.version) == str(v2)
+        assert "promu" in res2["production_alias"]
+
+        # 3. Challenger PERDANT (V3 avec F1 = 0.60 <= 0.85)
+        with mlflow.start_run() as run3:
+            mlflow.log_param("task_type", "classification")
+            mlflow.log_metric("holdout_f1", 0.60)
+            mlflow.sklearn.log_model(
+                dummy_model, "model", registered_model_name=model_name
+            )
+
+        res3 = supervisor.deploy_node(dummy_state)
+        assert res3["deployment_status"] == "success"
+        prod_after_v3 = client.get_model_version_by_alias(model_name, "prod")
+        # L'alias @prod DOIT rester sur la V2 
+        assert str(prod_after_v3.version) == str(v2)
+        assert "rejeté" in res3["production_alias"]
