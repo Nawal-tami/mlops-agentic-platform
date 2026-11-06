@@ -1,0 +1,778 @@
+[
+  {
+    "timestamp": "2026-10-21T21:17:12.024407",
+    "type": "CRITICAL",
+    "features": [
+      "age",
+      "children"
+    ],
+    "psi_scores": {
+      "age": 10.7755,
+      "bmi": 0.1685,
+      "children": 0.2909
+    },
+    "action": "retrain_recommended",
+    "message": "\ud83d\udea8 DRIFT CRITIQUE sur age, children. R\u00e9entra\u00eenement recommand\u00e9."
+  },
+  {
+    "timestamp": "2026-10-21T21:17:12.107014",
+    "type": "CRITICAL",
+    "features": [
+      "age",
+      "children"
+    ],
+    "psi_scores": {
+      "age": 10.7745,
+      "bmi": 0.1933,
+      "children": 0.3067
+    },
+    "action": "retrain_recommended",
+    "message": "\ud83d\udea8 DRIFT CRITIQUE sur age, children. R\u00e9entra\u00eenement recommand\u00e9."
+  },
+  {
+    "timestamp": "2026-10-21T21:17:12.199976",
+    "type": "CRITICAL",
+    "features": [
+      "age",
+      "children"
+    ],
+    "psi_scores": {
+      "age": 10.7738,
+      "bmi": 0.1913,
+      "children": 0.3223
+    },
+    "action": "retrain_recommended",
+    "message": "\ud83d\udea8 DRIFT CRITIQUE sur age, children. R\u00e9entra\u00eenement recommand\u00e9."
+  },
+  {
+    "timestamp": "2026-10-21T21:17:12.295748",
+    "type": "CRITICAL",
+    "features": [
+      "age",
+      "children"
+    ],
+    "psi_scores": {
+      "age": 10.7759,
+      "bmi": 0.1563,
+      "children": 0.3378
+    },
+    "action": "retrain_recommended",
+    "message": "\ud83d\udea8 DRIFT CRITIQUE sur age, children. R\u00e9entra\u00eenement recommand\u00e9."
+  },
+  {
+    "timestamp": "2026-10-21T21:17:12.373379",
+    "type": "CRITICAL",
+    "features": [
+      "age",
+      "children"
+    ],
+    "psi_scores": {
+      "age": 10.7749,
+      "bmi": 0.1518,
+      "children": 0.3532
+    },
+    "action": "retrain_recommended",
+    "message": "\ud83d\udea8 DRIFT CRITIQUE sur age, children. R\u00e9entra\u00eenement recommand\u00e9."
+  },
+  {
+    "timestamp": "2026-10-21T21:17:12.454469",
+    "type": "CRITICAL",
+    "features": [
+      "age",
+      "children"
+    ],
+    "psi_scores": {
+      "age": 10.7741,
+      "bmi": 0.1559,
+      "children": 0.3357
+    },
+    "action": "retrain_recommended",
+    "message": "\ud83d\udea8 DRIFT CRITIQUE sur age, children. R\u00e9entra\u00eenement recommand\u00e9."
+  },
+  {
+    "timestamp": "2026-10-21T21:17:12.530112",
+    "type": "CRITICAL",
+    "features": [
+      "age",
+      "children"
+    ],
+    "psi_scores": {
+      "age": 10.7762,
+      "bmi": 0.1653,
+      "children": 0.2831
+    },
+    "action": "retrain_recommended",
+    "message": "\ud83d\udea8 DRIFT CRITIQUE sur age, children. R\u00e9entra\u00eenement recommand\u00e9."
+  },
+  {
+    "timestamp": "2026-10-21T21:17:12.607045",
+    "type": "CRITICAL",
+    "features": [
+      "age",
+      "children"
+    ],
+    "psi_scores": {
+      "age": 10.7752,
+      "bmi": 0.1486,
+      "children": 0.2969
+    },
+    "action": "retrain_recommended",
+    "message": "\ud83d\udea8 DRIFT CRITIQUE sur age, children. R\u00e9entra\u00eenement recommand\u00e9."
+  },
+  {
+    "timestamp": "2026-10-21T21:23:11.233391",
+    "type": "CRITICAL",
+    "features": [
+      "age",
+      "bmi",
+      "children"
+    ],
+    "psi_scores": {
+      "age": 10.7733,
+      "bmi": 0.4468,
+      "children": 0.3829
+    },
+    "action": "retrain_recommended",
+    "message": "\ud83d\udea8 DRIFT CRITIQUE sur age, bmi, children. R\u00e9entra\u00eenement recommand\u00e9."
+  },
+  {
+    "timestamp": "2026-10-21T21:23:11.328968",
+    "type": "CRITICAL",
+    "features": [
+      "age",
+      "bmi",
+      "children"
+    ],
+    "psi_scores": {
+      "age": 10.7738,
+      "bmi": 0.3786,
+      "children": 0.4063
+    },
+    "action": "retrain_recommended",
+    "message": "\ud83d\udea8 DRIFT CRITIQUE sur age, bmi, children. R\u00e9entra\u00eenement recommand\u00e9."
+  },
+  {
+    "timestamp": "2026-10-21T21:23:11.426492",
+    "type": "CRITICAL",
+    "features": [
+      "age",
+      "bmi",
+      "children"
+    ],
+    "psi_scores": {
+      "age": 10.7748,
+      "bmi": 0.413,
+      "children": 0.3776
+    },
+    "action": "retrain_recommended",
+    "message": "\ud83d\udea8 DRIFT CRITIQUE sur age, bmi, children. R\u00e9entra\u00eenement recommand\u00e9."
+  },
+  {
+    "timestamp": "2026-10-21T21:23:11.530084",
+    "type": "CRITICAL",
+    "features": [
+      "age",
+      "bmi",
+      "children"
+    ],
+    "psi_scores": {
+      "age": 10.7731,
+      "bmi": 0.4125,
+      "children": 0.3988
+    },
+    "action": "retrain_recommended",
+    "message": "\ud83d\udea8 DRIFT CRITIQUE sur age, bmi, children. R\u00e9entra\u00eenement recommand\u00e9."
+  },
+  {
+    "timestamp": "2026-10-21T21:23:11.620578",
+    "type": "CRITICAL",
+    "features": [
+      "age",
+      "bmi",
+      "children"
+    ],
+    "psi_scores": {
+      "age": 10.7744,
+      "bmi": 0.3863,
+      "children": 0.4197
+    },
+    "action": "retrain_recommended",
+    "message": "\ud83d\udea8 DRIFT CRITIQUE sur age, bmi, children. R\u00e9entra\u00eenement recommand\u00e9."
+  },
+  {
+    "timestamp": "2026-10-21T21:23:11.702844",
+    "type": "CRITICAL",
+    "features": [
+      "age",
+      "bmi",
+      "children"
+    ],
+    "psi_scores": {
+      "age": 10.7736,
+      "bmi": 0.3809,
+      "children": 0.3039
+    },
+    "action": "retrain_recommended",
+    "message": "\ud83d\udea8 DRIFT CRITIQUE sur age, bmi, children. R\u00e9entra\u00eenement recommand\u00e9."
+  },
+  {
+    "timestamp": "2026-10-21T21:23:11.784853",
+    "type": "CRITICAL",
+    "features": [
+      "age",
+      "bmi",
+      "children"
+    ],
+    "psi_scores": {
+      "age": 10.7732,
+      "bmi": 0.3114,
+      "children": 0.2826
+    },
+    "action": "retrain_recommended",
+    "message": "\ud83d\udea8 DRIFT CRITIQUE sur age, bmi, children. R\u00e9entra\u00eenement recommand\u00e9."
+  },
+  {
+    "timestamp": "2026-10-21T21:23:11.864886",
+    "type": "CRITICAL",
+    "features": [
+      "age",
+      "bmi",
+      "children"
+    ],
+    "psi_scores": {
+      "age": 10.7748,
+      "bmi": 0.2835,
+      "children": 0.3011
+    },
+    "action": "retrain_recommended",
+    "message": "\ud83d\udea8 DRIFT CRITIQUE sur age, bmi, children. R\u00e9entra\u00eenement recommand\u00e9."
+  },
+  {
+    "timestamp": "2026-10-21T21:23:11.962360",
+    "type": "CRITICAL",
+    "features": [
+      "age",
+      "bmi",
+      "children"
+    ],
+    "psi_scores": {
+      "age": 10.7783,
+      "bmi": 0.2884,
+      "children": 0.3194
+    },
+    "action": "retrain_recommended",
+    "message": "\ud83d\udea8 DRIFT CRITIQUE sur age, bmi, children. R\u00e9entra\u00eenement recommand\u00e9."
+  },
+  {
+    "timestamp": "2026-10-21T21:23:12.055348",
+    "type": "CRITICAL",
+    "features": [
+      "age",
+      "bmi",
+      "children"
+    ],
+    "psi_scores": {
+      "age": 10.7765,
+      "bmi": 0.2794,
+      "children": 0.2594
+    },
+    "action": "retrain_recommended",
+    "message": "\ud83d\udea8 DRIFT CRITIQUE sur age, bmi, children. R\u00e9entra\u00eenement recommand\u00e9."
+  },
+  {
+    "timestamp": "2026-10-21T21:23:12.150064",
+    "type": "CRITICAL",
+    "features": [
+      "age",
+      "bmi",
+      "children"
+    ],
+    "psi_scores": {
+      "age": 10.7807,
+      "bmi": 0.3045,
+      "children": 0.2766
+    },
+    "action": "retrain_recommended",
+    "message": "\ud83d\udea8 DRIFT CRITIQUE sur age, bmi, children. R\u00e9entra\u00eenement recommand\u00e9."
+  },
+  {
+    "timestamp": "2026-10-21T21:23:12.244379",
+    "type": "CRITICAL",
+    "features": [
+      "age",
+      "bmi",
+      "children"
+    ],
+    "psi_scores": {
+      "age": 10.7786,
+      "bmi": 0.2739,
+      "children": 0.2938
+    },
+    "action": "retrain_recommended",
+    "message": "\ud83d\udea8 DRIFT CRITIQUE sur age, bmi, children. R\u00e9entra\u00eenement recommand\u00e9."
+  },
+  {
+    "timestamp": "2026-10-21T21:23:12.329706",
+    "type": "CRITICAL",
+    "features": [
+      "age",
+      "bmi",
+      "children"
+    ],
+    "psi_scores": {
+      "age": 10.7769,
+      "bmi": 0.2006,
+      "children": 0.3107
+    },
+    "action": "retrain_recommended",
+    "message": "\ud83d\udea8 DRIFT CRITIQUE sur age, bmi, children. R\u00e9entra\u00eenement recommand\u00e9."
+  },
+  {
+    "timestamp": "2026-10-21T21:23:12.412770",
+    "type": "CRITICAL",
+    "features": [
+      "age",
+      "children"
+    ],
+    "psi_scores": {
+      "age": 10.7755,
+      "bmi": 0.1685,
+      "children": 0.2909
+    },
+    "action": "retrain_recommended",
+    "message": "\ud83d\udea8 DRIFT CRITIQUE sur age, children. R\u00e9entra\u00eenement recommand\u00e9."
+  },
+  {
+    "timestamp": "2026-10-21T21:23:12.490377",
+    "type": "CRITICAL",
+    "features": [
+      "age",
+      "children"
+    ],
+    "psi_scores": {
+      "age": 10.7745,
+      "bmi": 0.1933,
+      "children": 0.3067
+    },
+    "action": "retrain_recommended",
+    "message": "\ud83d\udea8 DRIFT CRITIQUE sur age, children. R\u00e9entra\u00eenement recommand\u00e9."
+  },
+  {
+    "timestamp": "2026-10-21T21:23:12.579652",
+    "type": "CRITICAL",
+    "features": [
+      "age",
+      "children"
+    ],
+    "psi_scores": {
+      "age": 10.7738,
+      "bmi": 0.1913,
+      "children": 0.3223
+    },
+    "action": "retrain_recommended",
+    "message": "\ud83d\udea8 DRIFT CRITIQUE sur age, children. R\u00e9entra\u00eenement recommand\u00e9."
+  },
+  {
+    "timestamp": "2026-10-21T21:23:12.680209",
+    "type": "CRITICAL",
+    "features": [
+      "age",
+      "children"
+    ],
+    "psi_scores": {
+      "age": 10.7759,
+      "bmi": 0.1563,
+      "children": 0.3378
+    },
+    "action": "retrain_recommended",
+    "message": "\ud83d\udea8 DRIFT CRITIQUE sur age, children. R\u00e9entra\u00eenement recommand\u00e9."
+  },
+  {
+    "timestamp": "2026-10-21T21:23:12.770314",
+    "type": "CRITICAL",
+    "features": [
+      "age",
+      "children"
+    ],
+    "psi_scores": {
+      "age": 10.7749,
+      "bmi": 0.1518,
+      "children": 0.3532
+    },
+    "action": "retrain_recommended",
+    "message": "\ud83d\udea8 DRIFT CRITIQUE sur age, children. R\u00e9entra\u00eenement recommand\u00e9."
+  },
+  {
+    "timestamp": "2026-10-21T21:23:12.866578",
+    "type": "CRITICAL",
+    "features": [
+      "age",
+      "children"
+    ],
+    "psi_scores": {
+      "age": 10.7741,
+      "bmi": 0.1559,
+      "children": 0.3357
+    },
+    "action": "retrain_recommended",
+    "message": "\ud83d\udea8 DRIFT CRITIQUE sur age, children. R\u00e9entra\u00eenement recommand\u00e9."
+  },
+  {
+    "timestamp": "2026-10-21T21:23:12.970783",
+    "type": "CRITICAL",
+    "features": [
+      "age",
+      "children"
+    ],
+    "psi_scores": {
+      "age": 10.7762,
+      "bmi": 0.1653,
+      "children": 0.2831
+    },
+    "action": "retrain_recommended",
+    "message": "\ud83d\udea8 DRIFT CRITIQUE sur age, children. R\u00e9entra\u00eenement recommand\u00e9."
+  },
+  {
+    "timestamp": "2026-10-21T21:23:13.048425",
+    "type": "CRITICAL",
+    "features": [
+      "age",
+      "children"
+    ],
+    "psi_scores": {
+      "age": 10.7752,
+      "bmi": 0.1486,
+      "children": 0.2969
+    },
+    "action": "retrain_recommended",
+    "message": "\ud83d\udea8 DRIFT CRITIQUE sur age, children. R\u00e9entra\u00eenement recommand\u00e9."
+  },
+  {
+    "timestamp": "2026-10-21T21:29:20.300036",
+    "type": "CRITICAL",
+    "features": [
+      "age",
+      "bmi",
+      "children"
+    ],
+    "psi_scores": {
+      "age": 10.7733,
+      "bmi": 0.4468,
+      "children": 0.3829
+    },
+    "action": "retrain_recommended",
+    "message": "\ud83d\udea8 DRIFT CRITIQUE sur age, bmi, children. R\u00e9entra\u00eenement recommand\u00e9."
+  },
+  {
+    "timestamp": "2026-10-21T21:29:20.417798",
+    "type": "CRITICAL",
+    "features": [
+      "age",
+      "bmi",
+      "children"
+    ],
+    "psi_scores": {
+      "age": 10.7738,
+      "bmi": 0.3786,
+      "children": 0.4063
+    },
+    "action": "retrain_recommended",
+    "message": "\ud83d\udea8 DRIFT CRITIQUE sur age, bmi, children. R\u00e9entra\u00eenement recommand\u00e9."
+  },
+  {
+    "timestamp": "2026-10-21T21:29:20.506882",
+    "type": "CRITICAL",
+    "features": [
+      "age",
+      "bmi",
+      "children"
+    ],
+    "psi_scores": {
+      "age": 10.7748,
+      "bmi": 0.413,
+      "children": 0.3776
+    },
+    "action": "retrain_recommended",
+    "message": "\ud83d\udea8 DRIFT CRITIQUE sur age, bmi, children. R\u00e9entra\u00eenement recommand\u00e9."
+  },
+  {
+    "timestamp": "2026-10-21T21:29:20.644687",
+    "type": "CRITICAL",
+    "features": [
+      "age",
+      "bmi",
+      "children"
+    ],
+    "psi_scores": {
+      "age": 10.7731,
+      "bmi": 0.4125,
+      "children": 0.3988
+    },
+    "action": "retrain_recommended",
+    "message": "\ud83d\udea8 DRIFT CRITIQUE sur age, bmi, children. R\u00e9entra\u00eenement recommand\u00e9."
+  },
+  {
+    "timestamp": "2026-10-21T21:29:20.752331",
+    "type": "CRITICAL",
+    "features": [
+      "age",
+      "bmi",
+      "children"
+    ],
+    "psi_scores": {
+      "age": 10.7744,
+      "bmi": 0.3863,
+      "children": 0.4197
+    },
+    "action": "retrain_recommended",
+    "message": "\ud83d\udea8 DRIFT CRITIQUE sur age, bmi, children. R\u00e9entra\u00eenement recommand\u00e9."
+  },
+  {
+    "timestamp": "2026-10-21T21:29:20.876538",
+    "type": "CRITICAL",
+    "features": [
+      "age",
+      "bmi",
+      "children"
+    ],
+    "psi_scores": {
+      "age": 10.7736,
+      "bmi": 0.3809,
+      "children": 0.3039
+    },
+    "action": "retrain_recommended",
+    "message": "\ud83d\udea8 DRIFT CRITIQUE sur age, bmi, children. R\u00e9entra\u00eenement recommand\u00e9."
+  },
+  {
+    "timestamp": "2026-10-21T21:29:20.976717",
+    "type": "CRITICAL",
+    "features": [
+      "age",
+      "bmi",
+      "children"
+    ],
+    "psi_scores": {
+      "age": 10.7732,
+      "bmi": 0.3114,
+      "children": 0.2826
+    },
+    "action": "retrain_recommended",
+    "message": "\ud83d\udea8 DRIFT CRITIQUE sur age, bmi, children. R\u00e9entra\u00eenement recommand\u00e9."
+  },
+  {
+    "timestamp": "2026-10-21T21:29:21.065027",
+    "type": "CRITICAL",
+    "features": [
+      "age",
+      "bmi",
+      "children"
+    ],
+    "psi_scores": {
+      "age": 10.7748,
+      "bmi": 0.2835,
+      "children": 0.3011
+    },
+    "action": "retrain_recommended",
+    "message": "\ud83d\udea8 DRIFT CRITIQUE sur age, bmi, children. R\u00e9entra\u00eenement recommand\u00e9."
+  },
+  {
+    "timestamp": "2026-10-21T21:29:21.155646",
+    "type": "CRITICAL",
+    "features": [
+      "age",
+      "bmi",
+      "children"
+    ],
+    "psi_scores": {
+      "age": 10.7783,
+      "bmi": 0.2884,
+      "children": 0.3194
+    },
+    "action": "retrain_recommended",
+    "message": "\ud83d\udea8 DRIFT CRITIQUE sur age, bmi, children. R\u00e9entra\u00eenement recommand\u00e9."
+  },
+  {
+    "timestamp": "2026-10-21T21:29:21.264284",
+    "type": "CRITICAL",
+    "features": [
+      "age",
+      "bmi",
+      "children"
+    ],
+    "psi_scores": {
+      "age": 10.7765,
+      "bmi": 0.2794,
+      "children": 0.2594
+    },
+    "action": "retrain_recommended",
+    "message": "\ud83d\udea8 DRIFT CRITIQUE sur age, bmi, children. R\u00e9entra\u00eenement recommand\u00e9."
+  },
+  {
+    "timestamp": "2026-10-21T21:29:21.419079",
+    "type": "CRITICAL",
+    "features": [
+      "age",
+      "bmi",
+      "children"
+    ],
+    "psi_scores": {
+      "age": 10.7807,
+      "bmi": 0.3045,
+      "children": 0.2766
+    },
+    "action": "retrain_recommended",
+    "message": "\ud83d\udea8 DRIFT CRITIQUE sur age, bmi, children. R\u00e9entra\u00eenement recommand\u00e9."
+  },
+  {
+    "timestamp": "2026-10-21T21:29:21.635570",
+    "type": "CRITICAL",
+    "features": [
+      "age",
+      "bmi",
+      "children"
+    ],
+    "psi_scores": {
+      "age": 10.7786,
+      "bmi": 0.2739,
+      "children": 0.2938
+    },
+    "action": "retrain_recommended",
+    "message": "\ud83d\udea8 DRIFT CRITIQUE sur age, bmi, children. R\u00e9entra\u00eenement recommand\u00e9."
+  },
+  {
+    "timestamp": "2026-10-21T21:29:21.738411",
+    "type": "CRITICAL",
+    "features": [
+      "age",
+      "bmi",
+      "children"
+    ],
+    "psi_scores": {
+      "age": 10.7769,
+      "bmi": 0.2006,
+      "children": 0.3107
+    },
+    "action": "retrain_recommended",
+    "message": "\ud83d\udea8 DRIFT CRITIQUE sur age, bmi, children. R\u00e9entra\u00eenement recommand\u00e9."
+  },
+  {
+    "timestamp": "2026-10-21T21:29:21.831576",
+    "type": "CRITICAL",
+    "features": [
+      "age",
+      "children"
+    ],
+    "psi_scores": {
+      "age": 10.7755,
+      "bmi": 0.1685,
+      "children": 0.2909
+    },
+    "action": "retrain_recommended",
+    "message": "\ud83d\udea8 DRIFT CRITIQUE sur age, children. R\u00e9entra\u00eenement recommand\u00e9."
+  },
+  {
+    "timestamp": "2026-10-21T21:29:21.922659",
+    "type": "CRITICAL",
+    "features": [
+      "age",
+      "children"
+    ],
+    "psi_scores": {
+      "age": 10.7745,
+      "bmi": 0.1933,
+      "children": 0.3067
+    },
+    "action": "retrain_recommended",
+    "message": "\ud83d\udea8 DRIFT CRITIQUE sur age, children. R\u00e9entra\u00eenement recommand\u00e9."
+  },
+  {
+    "timestamp": "2026-10-21T21:29:22.022019",
+    "type": "CRITICAL",
+    "features": [
+      "age",
+      "children"
+    ],
+    "psi_scores": {
+      "age": 10.7738,
+      "bmi": 0.1913,
+      "children": 0.3223
+    },
+    "action": "retrain_recommended",
+    "message": "\ud83d\udea8 DRIFT CRITIQUE sur age, children. R\u00e9entra\u00eenement recommand\u00e9."
+  },
+  {
+    "timestamp": "2026-10-21T21:29:22.120390",
+    "type": "CRITICAL",
+    "features": [
+      "age",
+      "children"
+    ],
+    "psi_scores": {
+      "age": 10.7759,
+      "bmi": 0.1563,
+      "children": 0.3378
+    },
+    "action": "retrain_recommended",
+    "message": "\ud83d\udea8 DRIFT CRITIQUE sur age, children. R\u00e9entra\u00eenement recommand\u00e9."
+  },
+  {
+    "timestamp": "2026-10-21T21:29:22.219194",
+    "type": "CRITICAL",
+    "features": [
+      "age",
+      "children"
+    ],
+    "psi_scores": {
+      "age": 10.7749,
+      "bmi": 0.1518,
+      "children": 0.3532
+    },
+    "action": "retrain_recommended",
+    "message": "\ud83d\udea8 DRIFT CRITIQUE sur age, children. R\u00e9entra\u00eenement recommand\u00e9."
+  },
+  {
+    "timestamp": "2026-10-21T21:29:22.344353",
+    "type": "CRITICAL",
+    "features": [
+      "age",
+      "children"
+    ],
+    "psi_scores": {
+      "age": 10.7741,
+      "bmi": 0.1559,
+      "children": 0.3357
+    },
+    "action": "retrain_recommended",
+    "message": "\ud83d\udea8 DRIFT CRITIQUE sur age, children. R\u00e9entra\u00eenement recommand\u00e9."
+  },
+  {
+    "timestamp": "2026-10-21T21:29:22.421901",
+    "type": "CRITICAL",
+    "features": [
+      "age",
+      "children"
+    ],
+    "psi_scores": {
+      "age": 10.7762,
+      "bmi": 0.1653,
+      "children": 0.2831
+    },
+    "action": "retrain_recommended",
+    "message": "\ud83d\udea8 DRIFT CRITIQUE sur age, children. R\u00e9entra\u00eenement recommand\u00e9."
+  },
+  {
+    "timestamp": "2026-10-21T21:29:22.496983",
+    "type": "CRITICAL",
+    "features": [
+      "age",
+      "children"
+    ],
+    "psi_scores": {
+      "age": 10.7752,
+      "bmi": 0.1486,
+      "children": 0.2969
+    },
+    "action": "retrain_recommended",
+    "message": "\ud83d\udea8 DRIFT CRITIQUE sur age, children. R\u00e9entra\u00eenement recommand\u00e9."
+  }
+]

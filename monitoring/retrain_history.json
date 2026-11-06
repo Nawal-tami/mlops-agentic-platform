@@ -1,0 +1,31 @@
+[
+  {
+    "timestamp": "2026-10-21T21:17:14.519914",
+    "trigger": "drift_critical",
+    "status": "failed",
+    "error": "cannot import name 'SupervisorAgent' from 'agents.supervisor' (C:\\Users\\HP\\mlops-agentic-platform\\agents\\supervisor.py)"
+  },
+  {
+    "timestamp": "2026-10-21T21:23:14.901443",
+    "trigger": "drift_critical",
+    "status": "failed",
+    "error": "MLOpsSupervisor.run() got an unexpected keyword argument 'dataset_path'"
+  },
+  {
+    "timestamp": "2026-10-21T21:29:37.710962",
+    "trigger": "drift_critical",
+    "dataset": "data\\insurance.csv",
+    "target": "charges",
+    "psi_before": {
+      "age": 10.7752,
+      "bmi": 0.1486,
+      "children": 0.2969
+    },
+    "drifted_features": [
+      "age",
+      "children"
+    ],
+    "result": "{'csv_path': 'data\\\\insurance.csv', 'target_column': 'charges', 'ingestion_status': 'success', 'cleaned_shape': (1058, 8), 'task_type': 'regression', 'label_classes': None, 'automl_status': 'success', 'best_metrics': {'best_cv_score': 0.8619397958415206, 'holdout_test_accuracy': 0.8355216842203038, 'holdout_test_f1_score': 0.8355216842203038, 'task_type': 'regression'}, 'best_params': {'classifier': 'RandomForest', 'rf_n_estimators': 55, 'rf_max_depth': 3}, 'model_uri': 'runs:/3a39ab2472c94328a1",
+    "status": "success"
+  }
+]
