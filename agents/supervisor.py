@@ -49,7 +49,7 @@ class MLOpsSupervisor:
     # -----------------------------------------------------------------
 
     def ingest_node(self, state: AgentState) -> AgentState:
-     
+
         logger.info("🟦 [Ingestion] %s", state["csv_path"])
 
         try:
@@ -223,14 +223,18 @@ class MLOpsSupervisor:
             }
 
     # -----------------------------------------------------------------
-    # NŒUD 5 : DÉPLOIEMENT 
+    # NŒUD 5 : DÉPLOIEMENT (CHAMPION / CHALLENGER)
     # -----------------------------------------------------------------
 
     def deploy_node(self, state: AgentState) -> AgentState:
         """
         Promeut le modèle en production APRÈS approbation du Judge.
+
+        Champion/Challenger : le nouveau modèle (challenger) ne passe
+        @prod que s'il bat le modèle actuel (champion) sur la métrique
+        principale (F1 pour classification, R² pour régression).
         """
-        logger.info("🟨 [Deploy] Promotion en @prod")
+        logger.info("🟨 [Deploy] Champion/Challenger")
 
         try:
             mlflow.set_tracking_uri("sqlite:///mlflow.db")
@@ -248,37 +252,98 @@ class MLOpsSupervisor:
                     "error_log": "Aucune version trouvée dans le Registry",
                 }
 
-            latest = sorted(
+            # Le challenger est la dernière version entraînée
+            versions_sorted = sorted(
                 versions, key=lambda v: int(v.version), reverse=True
-            )[0]
-
-            client.set_registered_model_alias(
-                AutoMLSearchEngine.REGISTRY_MODEL_NAME,
-                "prod",
-                latest.version,
             )
+            challenger = versions_sorted[0]
+
+            # --- Récupérer la métrique du challenger ---
+            challenger_run = client.get_run(challenger.run_id)
+            task_type = challenger_run.data.params.get(
+                "task_type", "classification"
+            )
+
+            if task_type == "regression":
+                metric_key = "holdout_r2"
+            else:
+                metric_key = "holdout_f1"
+
+            challenger_score = challenger_run.data.metrics.get(metric_key, 0.0)
             logger.info(
-                "✅ Alias @prod → version %s de '%s'",
-                latest.version,
-                AutoMLSearchEngine.REGISTRY_MODEL_NAME,
+                "🥊 Challenger (v%s) : %s = %.4f",
+                challenger.version, metric_key, challenger_score,
             )
 
+            # --- Récupérer la métrique du champion actuel ---
+            champion_version_label = "aucun"
+            champion_score = 0.0
+
+            try:
+                champion = client.get_model_version_by_alias(
+                    AutoMLSearchEngine.REGISTRY_MODEL_NAME, "prod"
+                )
+                champion_run = client.get_run(champion.run_id)
+                champion_score = champion_run.data.metrics.get(metric_key, 0.0)
+                champion_version_label = f"v{champion.version}"
+                logger.info(
+                    "🏆 Champion  (%s) : %s = %.4f",
+                    champion_version_label, metric_key, champion_score,
+                )
+            except Exception:
+                logger.info(
+                    "🏆 Aucun champion actuel → promotion directe"
+                )
+
+            # --- Comparaison ---
+            if challenger_score > champion_score:
+                client.set_registered_model_alias(
+                    AutoMLSearchEngine.REGISTRY_MODEL_NAME,
+                    "prod",
+                    challenger.version,
+                )
+                logger.info(
+                    "✅ NOUVEAU CHAMPION ! v%s (%.4f) bat %s (%.4f)",
+                    challenger.version, challenger_score,
+                    champion_version_label, champion_score,
+                )
+                decision_msg = (
+                    f"Challenger v{challenger.version} promu "
+                    f"({metric_key}={challenger_score:.4f} > "
+                    f"{champion_score:.4f})"
+                )
+            else:
+                logger.info(
+                    "❌ Challenger v%s (%.4f) ne bat pas %s (%.4f). "
+                    "Champion conservé.",
+                    challenger.version, challenger_score,
+                    champion_version_label, champion_score,
+                )
+                decision_msg = (
+                    f"Challenger v{challenger.version} rejeté "
+                    f"({metric_key}={challenger_score:.4f} <= "
+                    f"{champion_score:.4f}). Champion conservé."
+                )
+
+            # Mettre à jour active_model_meta.json avec la version @prod
             meta_path = os.path.join("monitoring", "active_model_meta.json")
             if os.path.exists(meta_path):
                 with open(meta_path, "r", encoding="utf-8") as f:
                     meta = json.load(f)
-                meta["version"] = str(latest.version)
+                try:
+                    prod_version = client.get_model_version_by_alias(
+                        AutoMLSearchEngine.REGISTRY_MODEL_NAME, "prod"
+                    )
+                    meta["version"] = str(prod_version.version)
+                except Exception:
+                    pass
                 with open(meta_path, "w", encoding="utf-8") as f:
                     json.dump(meta, f, ensure_ascii=False, indent=2)
-                logger.info(
-                    "active_model_meta.json mis à jour (version=%s)",
-                    latest.version,
-                )
 
             return {
                 **state,
                 "deployment_status": "success",
-                "production_alias": f"@prod (v{latest.version})",
+                "production_alias": f"@prod ({decision_msg})",
             }
 
         except Exception as e:
