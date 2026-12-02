@@ -10,7 +10,7 @@ Responsabilités :
     6. Splitter en train/test de manière reproductible.
 
 Auteur : Nawal AIT-TAMI
-Projet : Sujet 13 — Plateforme MLOps Agentique
+Projet :Plateforme MLOps Agentique
 """
 
 import os
